@@ -51,6 +51,14 @@ npm run preview    # serve dist/ locally on http://localhost:4173
 > ~1,400 separate modules). Open the deck a minute early, or present from
 > `npm run build && npm run preview`, where editors appear instantly.
 
+### Deploy to Vercel
+
+`vercel.json` already sets the build command, the `dist` output folder, and a
+rewrite so slide URLs like `/12` work on refresh. Import the repo at
+[vercel.com/new](https://vercel.com/new), leave the preset as **Other**, and
+deploy. Every push to `main` redeploys automatically. From the terminal, use
+`npx vercel --prod`.
+
 Keys: <kbd>Space</kbd>/<kbd>→</kbd> next · <kbd>O</kbd> overview · <kbd>D</kbd> dark toggle ·
 <kbd>G</kbd> go to slide. The pill at the top-right jumps to the course map or the current week.
 
