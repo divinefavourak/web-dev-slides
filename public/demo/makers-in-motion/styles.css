@@ -1,0 +1,153 @@
+/* Makers in Motion — Week 2 finished stylesheet.
+   Mobile first: base styles are one column; the 48rem query adds columns. */
+
+:root {
+  --navy: #071a25;
+  --ink: #0b1c26;
+  --cream: #f3efe6;
+  --amber: #ffbf59;
+  --teal: #2fd2b7;
+  --blue: #8ab4ff;
+  --muted: #50636d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.6;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+img { max-width: 100%; display: block; }
+
+.container {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+/* ---------- header: Flexbox ---------- */
+.site-header { background: var(--navy); color: var(--cream); }
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 1rem;
+}
+.brand {
+  color: var(--cream);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.nav-list { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.nav-list a { color: var(--cream); text-decoration: none; font-size: 0.95rem; }
+.nav-list a:hover, .nav-list a:focus-visible { text-decoration: underline; }
+.nav-cta { color: var(--amber) !important; font-weight: 700; }
+
+/* ---------- hero ---------- */
+.hero { background: var(--navy); color: var(--cream); padding-block: 3rem 4rem; }
+.hero-layout { display: grid; gap: 3rem; align-items: center; }
+.eyebrow { color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
+.hero h1 { font-size: clamp(2.6rem, 9vw, 5.5rem); line-height: 1; margin: 0.5rem 0 1rem; }
+.hero-copy em { color: var(--amber); font-style: normal; }
+.lead { font-size: 1.15rem; max-width: 34ch; color: #d6e0e4; }
+
+.button {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  cursor: pointer;
+}
+.button:hover { filter: brightness(1.05); }
+.button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ---------- positioning: relative parent, absolute child ---------- */
+.hero-art { position: relative; margin: 0; }
+.poster {
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 30% 35%, var(--amber) 0 18%, transparent 19%),
+    radial-gradient(circle at 70% 65%, var(--blue) 0 22%, transparent 23%),
+    linear-gradient(135deg, var(--teal), #1a5b6b);
+}
+.art-caption {
+  position: absolute;
+  right: -0.4rem;
+  bottom: -1rem;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+}
+
+/* ---------- sections + Grid ---------- */
+.section { padding-block: 3.5rem; }
+.section-alt { background: #e8e2d4; }
+h2 { font-size: 1.9rem; margin-top: 0; }
+
+.workshop-grid { display: grid; gap: 1rem; }
+.workshop-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #ddd5c4;
+}
+.workshop-card h3 { margin: 0.25rem 0 0.5rem; }
+.workshop-card p { margin: 0; color: var(--muted); }
+.card-num { font-family: 'Fira Code', monospace; font-weight: 800; color: #b06f00; }
+
+.split { display: grid; gap: 2.5rem; }
+
+.schedule { width: 100%; border-collapse: collapse; background: white; border-radius: 1rem; overflow: hidden; }
+.schedule caption { text-align: left; color: var(--muted); padding-bottom: 0.5rem; }
+.schedule th, .schedule td { padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid #eee6d6; }
+.schedule thead th { background: var(--navy); color: var(--cream); }
+
+/* ---------- form ---------- */
+.signup { display: grid; gap: 0.4rem; background: white; padding: 1.5rem; border-radius: 1rem; }
+.signup label { font-weight: 700; margin-top: 0.4rem; }
+.signup input[type='text'], .signup input[type='email'], .signup select {
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid #cfc6b3;
+  border-radius: 0.6rem;
+}
+.signup .check { display: flex; gap: 0.5rem; align-items: start; font-weight: 400; }
+.signup .button { margin-top: 0.8rem; justify-self: start; }
+
+/* ---------- footer ---------- */
+.site-footer { background: var(--navy); color: #c9d6dc; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; padding-block: 1.5rem; }
+.footer-inner a { color: var(--amber); }
+
+/* ---------- wider screens: enhance ---------- */
+@media (min-width: 48rem) {
+  .hero-layout { grid-template-columns: 1.1fr 0.9fr; }
+  .workshop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .split { grid-template-columns: 1.2fr 1fr; align-items: start; }
+}

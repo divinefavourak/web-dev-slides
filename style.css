@@ -1,0 +1,141 @@
+/* ------------------------------------------------------------------
+   Class-notes theme — matches the Week 1–2 PDF deck
+   navy background · teal kicker · amber highlights · cream "browser"
+------------------------------------------------------------------- */
+:root {
+  --navy: #071a25;
+  --panel: #0d2230;
+  --panel-2: #12303f;
+  --line: #1f3d4d;
+  --teal: #2fd2b7;
+  --amber: #ffbf59;
+  --blue: #8ab4ff;
+  --red: #ff7a7a;
+  --green: #4ade80;
+  --cream: #f3efe6;
+  --ink: #0b1c26;
+  --text: #eef2f3;
+  --muted: #8ea6b2;
+
+  --slidev-theme-primary: var(--teal);
+  --slidev-code-background: var(--panel);
+  --slidev-code-radius: 14px;
+  --slidev-code-font-size: 0.74em;
+  --slidev-code-line-height: 1.45em;
+}
+
+/* ---------- base slide ---------- */
+.slidev-layout {
+  background: var(--navy);
+  color: var(--text);
+  padding: 1.5rem 3rem 3rem;
+  font-size: 1rem;
+}
+
+.slidev-layout h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.slidev-layout h1 + p { opacity: 1; }
+.slidev-layout h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem; }
+.slidev-layout h3 { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.4rem; opacity: 1; }
+.slidev-layout p, .slidev-layout li { color: #d6e0e4; }
+.slidev-layout li { line-height: 1.45; margin: 0.15rem 0; }
+.slidev-layout p { margin: 0.5rem 0; }
+.slidev-layout pre + pre, .slidev-layout .slidev-code-wrapper + .slidev-code-wrapper { margin-top: 0.6rem; }
+.slidev-layout a { color: var(--teal); border-bottom: 1px dashed currentColor; }
+.slidev-layout strong { color: var(--text); }
+.slidev-layout em { color: var(--amber); font-style: normal; }
+.slidev-layout blockquote {
+  border-left: 3px solid var(--amber);
+  background: var(--panel);
+  border-radius: 0 10px 10px 0;
+  padding: 0.6rem 1rem;
+  color: var(--text);
+}
+.slidev-layout blockquote p { margin: 0; }
+.slidev-layout code:not(pre code) {
+  background: var(--panel-2);
+  color: var(--amber);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+.slidev-layout table { font-size: 0.9rem; }
+.slidev-layout th { color: var(--teal); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.08em; }
+.slidev-layout td, .slidev-layout th { border-color: var(--line); padding: 0.45rem 0.8rem; }
+
+/* ---------- kicker (small label above every title) ---------- */
+.kicker {
+  font-size: 0.72rem !important;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--teal) !important;
+  margin: 0 0 0.35rem !important;
+}
+.kicker.live {
+  display: inline-block;
+  color: var(--ink) !important;
+  background: var(--amber);
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* ---------- code blocks look like editor windows ---------- */
+.slidev-code-wrapper, .slidev-monaco-container {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.slidev-layout pre.slidev-code { padding: 0.65rem 0.9rem; }
+
+/* ---------- reusable building blocks ---------- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+}
+.card h3 { margin-top: 0; }
+.pill {
+  display: inline-block;
+  border: 1.5px solid currentColor;
+  border-radius: 8px;
+  padding: 0.15rem 0.7rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+.step-num {
+  font-family: 'Fira Code', monospace;
+  color: var(--amber);
+  font-weight: 700;
+}
+.text-teal { color: var(--teal) !important; }
+.text-amber { color: var(--amber) !important; }
+.text-blue { color: var(--blue) !important; }
+.text-red { color: var(--red) !important; }
+.text-muted { color: var(--muted) !important; }
+.prompt {
+  border: 1px dashed var(--amber);
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  color: var(--text);
+}
+.prompt::before {
+  content: 'BUILD PROMPT';
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: var(--amber);
+  margin-bottom: 0.2rem;
+}
+
+/* ---------- monaco-run output area ---------- */
+.slidev-runner-output { background: var(--panel) !important; border-radius: 0 0 14px 14px; }

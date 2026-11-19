@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Makers in Motion — a creative weekend</title>
+    <!-- Week 2: add <link rel="stylesheet" href="styles.css"> here -->
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">Makers in Motion</a>
+        <nav aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="#workshops">Workshops</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a class="nav-cta" href="#signup">Join the list</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">A creative weekend · 14–15 June</p>
+            <h1>Make something <em>together.</em></h1>
+            <p class="lead">
+              Two days of hands-on workshops and good company for curious makers. No experience needed.
+            </p>
+            <a class="button" href="#workshops">Explore workshops</a>
+          </div>
+          <figure class="hero-art">
+            <div class="poster" role="img" aria-label="Colourful poster with layered paper shapes"></div>
+            <figcaption class="art-caption">A little spark</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="workshops" class="section">
+        <div class="container">
+          <h2>Workshops</h2>
+          <div class="workshop-grid">
+            <article class="workshop-card">
+              <span class="card-num">01</span>
+              <h3>Print your story</h3>
+              <p>Carve a stamp, mix your inks and print a short story in pictures.</p>
+            </article>
+            <article class="workshop-card">
+              <span class="card-num">02</span>
+              <h3>Build with sound</h3>
+              <p>Make a simple instrument from found objects, then play it with others.</p>
+            </article>
+            <article class="workshop-card">
+              <span class="card-num">03</span>
+              <h3>Shape a small space</h3>
+              <p>Design a tiny room in cardboard and light it with a single lamp.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="schedule" class="section section-alt">
+        <div class="container split">
+          <div>
+            <h2>Schedule</h2>
+            <table class="schedule">
+              <caption>Workshop times for both days</caption>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Saturday</th><th scope="col">Sunday</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">10:00</th><td>Print your story</td><td>Shape a small space</td></tr>
+                <tr><th scope="row">13:00</th><td>Build with sound</td><td>Print your story</td></tr>
+                <tr><th scope="row">16:00</th><td>Open studio</td><td>Show &amp; tell</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <form id="signup" class="signup" action="#" method="post">
+            <h2>Join the list</h2>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+
+            <label for="day">Preferred day</label>
+            <select id="day" name="day">
+              <option>Saturday</option>
+              <option>Sunday</option>
+              <option>Both days</option>
+            </select>
+
+            <label class="check">
+              <input type="checkbox" name="consent" required />
+              I agree to be contacted about this event.
+            </label>
+            <button class="button" type="submit">Send request</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Makers in Motion · Community Hall, 12 Market Street</p>
+        <a href="mailto:hello@makers.example">hello@makers.example</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "web-dev-class-notes",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "preview": "vite preview --outDir dist --port 4173",
+    "export": "slidev export slides.md --output ./_export/web-dev-class-notes.pdf --timeout 120000"
+  },
+  "dependencies": {
+    "@slidev/cli": "52.20.1",
+    "@slidev/theme-default": "0.25.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@slidev/types": "52.20.1"
+  }
+}
